@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BhinnekaVenture 7</title>
+<style>
+:root{
+  --bg:#f7f2e9;
+  --card:#fffdf8;
+  --card-2:#fbf7ef;
+  --ink:#2b2420;
+  --mute:#6d6259;
+  --line:#e2d4bc;
+  --acc:#9b2c22;
+  --acc-2:#c9561e;
+  --gold:#d4a017;
+  --ok:#16a06a;
+  --bad:#c0392b;
+  --chip:#efe5d0;
+  --shadow:0 4px 16px rgba(43,36,32,.06);
+  --shadow-lg:0 12px 28px rgba(43,36,32,.11);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1310;
+    --card:#271b17;
+    --card-2:#2f211c;
+    --ink:#f8eee6;
+    --mute:#c4a89a;
+    --line:#47312a;
+    --acc:#e05a3e;
+    --acc-2:#e58038;
+    --gold:#e5b53d;
+    --chip:#38251f;
+    --shadow:0 4px 16px rgba(0,0,0,.28);
+    --shadow-lg:0 12px 28px rgba(0,0,0,.38);
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1310;
+  --card:#271b17;
+  --card-2:#2f211c;
+  --ink:#f8eee6;
+  --mute:#c4a89a;
+  --line:#47312a;
+  --acc:#e05a3e;
+  --acc-2:#e58038;
+  --gold:#e5b53d;
+  --chip:#38251f;
+  --shadow:0 4px 16px rgba(0,0,0,.28);
+  --shadow-lg:0 12px 28px rgba(0,0,0,.38);
+  color-scheme:dark
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 20px 20px,rgba(155,44,34,.045) 1.5px,transparent 2px);
+  background-size:32px 32px;
+  border-top:6px solid;
+  border-image:linear-gradient(90deg,#c0392b 0 20%,#d4a017 20% 40%,#2e7d32 40% 60%,#1565c0 60% 80%,#6a1b9a 80%) 1;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;
+  line-height:1.62;
+  min-height:100vh
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 42px}
+
+/* HEADER SETELAH LOGIN */
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow)
+}
+.top-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  font:700 20px Georgia,"Times New Roman",serif;
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  background:linear-gradient(145deg,var(--acc),var(--acc-2));
+  color:#fffdf8;
+  display:grid;
+  place-items:center;
+  flex:none;
+  box-shadow:0 4px 12px rgba(155,44,34,.24);
+  letter-spacing:.5px
+}
+.brand{display:block;font-size:18.5px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+.sub{font-size:12.5px;color:var(--mute);font-weight:600;margin-top:2px}
+.top-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
+.top-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pts{background:var(--chip);color:var(--acc);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.who-pill{font-size:12.5px;color:var(--mute);font-weight:600;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-btn{
+  border:1.5px solid var(--line);
+  background:var(--card-2);
+  color:var(--ink);
+  font:700 13px inherit;
+  padding:6px 12px;
+  border-radius:9px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:border-color .18s,background .18s,color .18s
+}
+.pf-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--chip)}
+
+/* NAVIGASI UTAMA RINGKAS */
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:6px;
+  margin-bottom:16px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  scrollbar-width:thin
+}
+.tabs button{
+  flex:none;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:9px 14px;
+  font:700 13.5px inherit;
+  font-family:inherit;
+  background:transparent;
+  color:var(--mute);
+  cursor:pointer;
+  transition:all .18s ease;
+  white-space:nowrap
+}
+.tabs button:hover{background:var(--chip);color:var(--ink)}
+.tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc-2));color:#fffdf8;box-shadow:0 4px 12px rgba(155,44,34,.25)}
+
+section{display:none}section.on{display:block}
+
+/* HERO BANNER */
+.hero{
+  border-radius:18px;
+  padding:24px 22px;
+  text-align:center;
+  color:#fffdf8;
+  background:linear-gradient(145deg,#8b231a 0%,#b33822 55%,#c96a1b 100%);
+  margin-bottom:18px;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  overflow:hidden
+}
+.hero .tag{
+  display:inline-block;
+  background:rgba(255,253,248,.2);
+  border:1px solid rgba(255,253,248,.32);
+  padding:5px 13px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:12.5px;
+  letter-spacing:.02em
+}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1.28;margin:12px 0 8px}
+.hero p{margin:0 auto 16px;max-width:560px;opacity:.95;font-size:14.5px}
+.hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin:0 auto}
+.hero-btns .btn{margin-top:0}
+
+/* BAR PENANDA SUB-BAB & TOMBOL PILIH SUB-BAB LAIN */
+.subbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:12px;
+  padding:10px 14px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow)
+}
+.subbar-info{font-size:13.5px;font-weight:700;color:var(--ink)}
+.subbar-info span{display:inline-block;background:var(--chip);color:var(--acc);padding:2px 8px;border-radius:6px;font-size:12px;margin-right:8px}
+.subbar-btn{
+  border:1.5px solid var(--acc);
+  background:transparent;
+  color:var(--acc);
+  font:700 13px inherit;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .18s ease
+}
+.subbar-btn:hover{background:var(--acc);color:#fffdf8}
+
+/* TOMBOL NAVIGASI BERURUTAN SUB-BAB */
+.subnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.subnav .btn{flex:1 1 200px;margin-top:0}
+.btn{
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  font:700 15px inherit;
+  font-family:inherit;
+  cursor:pointer;
+  margin-top:10px;
+  transition:filter .15s,transform .12s
+}
+.btn:hover{filter:brightness(1.04)}
+.btn:active{transform:translateY(1px)}
+.btn.y{background:#fcc860;color:#3b2a00}
+.btn.o{background:rgba(255,253,248,.12);color:#fffdf8;border:1.5px solid rgba(255,253,248,.65)}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc-2));color:#fffdf8;box-shadow:0 4px 12px rgba(155,44,34,.22)}
+.btn.s{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+
+h1,h2{font-family:Georgia,"Times New Roman",serif}
+h2{font-size:20px;margin:20px 0 12px;color:var(--ink);line-height:1.3}
+
+/* KARTU & AKORDEON MATERI */
+.card{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow)
+}
+details{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  margin-bottom:12px;
+  padding:0 18px;
+  box-shadow:var(--shadow);
+  transition:border-color .18s ease
+}
+details[open]{border-color:var(--acc)}
+summary{
+  padding:15px 0;
+  font-weight:800;
+  font-size:15.5px;
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--ink)
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"▾";
+  font-size:15px;
+  color:var(--acc);
+  transition:transform .2s ease;
+  flex:none
+}
+details[open] summary::after{transform:rotate(180deg)}
+details p,details ul,details ol{margin:0 0 14px}
+details ul,details ol{padding-left:20px}
+details li{margin-bottom:6px}
+details li:last-child{margin-bottom:0}
+
+.lv{display:inline-block;font-size:12px;font-weight:800;background:var(--chip);color:var(--acc);padding:3px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.01em}
+.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--card-2);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  padding:12px 14px;
+  margin-top:8px;
+  font:600 14.5px inherit;
+  cursor:pointer;
+  transition:border-color .16s,background .16s
+}
+.opt:hover{border-color:var(--acc);background:var(--chip)}
+.opt.ok{border-color:var(--ok);background:rgba(22,160,106,.1)}
+.opt.bad{border-color:var(--bad);background:rgba(192,57,43,.1)}
+.fb{margin-top:10px;padding:11px 14px;border-radius:10px;background:var(--chip);border-left:3.5px solid var(--acc);font-size:14px}
+.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width .3s}
+.res{text-align:center}.res .big{font-size:60px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.gc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.gc .e{font-size:42px}.gc b{display:block;margin-bottom:3px}.gc small{color:var(--mute);font-size:13px}.gc img{width:100%;border-radius:10px}
+.fc{min-height:124px;display:grid;place-items:center;cursor:pointer;font:inherit;color:var(--ink);transition:background .18s,border-color .18s}
+.fc:hover{border-color:var(--acc)}
+.fc.on{background:var(--chip);border-color:var(--acc)}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--acc)}
+.chk.done{border-color:var(--ok);background:var(--chip)}.lock{opacity:.52}
+.sh{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--acc);margin:18px 0 8px;text-transform:uppercase}
+textarea{border-radius:10px}
+
+/* TABEL RAPI & NYAMAN DIBACA */
+.tbl-wrap{overflow-x:auto;margin:8px 0 14px;border-radius:10px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.tbl th:last-child,.tbl td:last-child{border-right:0}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--chip);color:var(--ink);font-weight:800}
+.tbl tbody tr:nth-child(even) td{background:var(--card-2)}
+
+/* PETA KONSEP BAB 4 (3 SUB-BAB) */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.pk .w{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,var(--acc),var(--acc-2));
+  color:#fffdf8;
+  text-align:center;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:15.5px;
+  font-weight:700;
+  border-radius:12px;
+  padding:13px 16px;
+  box-shadow:var(--shadow)
+}
+.pk-node{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:12px;
+  padding:13px 14px;
+  text-align:left;
+  font-size:13.5px;
+  line-height:1.45;
+  color:var(--ink);
+  cursor:pointer;
+  font-family:inherit;
+  box-shadow:var(--shadow);
+  transition:transform .16s,border-color .16s,background .16s
+}
+.pk-node:hover{transform:translateY(-2px);border-color:var(--acc);background:var(--card-2)}
+.pk-node b{display:block;color:var(--acc);margin-bottom:4px;font-size:14px}
+.pk-node span{color:var(--mute);font-size:12.5px}
+
+/* DRAWER PROFIL & PENGATURAN */
+.drw-backdrop{position:fixed;inset:0;z-index:200;background:rgba(20,12,8,.5);backdrop-filter:blur(4px)}
+.drw-panel{
+  position:absolute;
+  top:0;bottom:0;left:0;
+  width:min(90%,400px);
+  background:var(--bg);
+  color:var(--ink);
+  overflow-y:auto;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;
+  border-right:1.5px solid var(--line);
+  box-shadow:8px 0 30px rgba(0,0,0,.22)
+}
+.drw-sub-btn{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  padding:11px 13px;
+  margin-top:8px;
+  font:700 13.5px inherit;
+  cursor:pointer;
+  transition:border-color .16s,background .16s
+}
+.drw-sub-btn:hover{border-color:var(--acc);background:var(--card-2)}
+.drw-sub-btn.on{border-color:var(--acc);background:var(--chip)}
+.drw-sub-btn .lv{margin:0;white-space:nowrap;flex:none}
+.drw-sub-btn.on .lv{background:var(--acc);color:#fffdf8}
+
+/* ====================================================
+   AUTH POPUP OVERLAY (GAYA KHAS NUSANTARA BHINNEKAVENTURE 7)
+   ==================================================== */
+.auth-overlay{position:fixed;inset:0;background-color:#3a1d17;background-image:radial-gradient(circle at 18px 18px,rgba(212,160,23,.14) 2px,transparent 3px),linear-gradient(155deg,rgba(66,24,18,.95) 0%,rgba(122,40,26,.92) 55%,rgba(148,88,24,.9) 100%);background-size:36px 36px,100% 100%;backdrop-filter:blur(8px);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .28s ease}
+.auth-overlay.active{opacity:1;pointer-events:all}
+.auth-card{background:#fffdf8;width:100%;max-width:448px;border-radius:18px;padding:0;box-shadow:0 22px 48px rgba(24,10,6,.42);border:1.5px solid #e5d5b7;position:relative;max-height:92vh;overflow-y:auto;color:#2b2420;box-sizing:border-box}
+.auth-ribbon{height:7px;background:linear-gradient(90deg,#c0392b 0 20%,#d4a017 20% 40%,#2e7d32 40% 60%,#1565c0 60% 80%,#6a1b9a 80%)}
+.auth-body{padding:24px 24px 22px}
+.auth-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;text-align:left}
+.auth-monogram{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#9b2c22,#c9561e);color:#fffdf8;font:700 22px Georgia,"Times New Roman",serif;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(155,44,34,.28);letter-spacing:.5px}
+.auth-top-badge{display:inline-block;background:#f3e6cc;color:#8c3b14;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:6px;margin-bottom:4px}
+.auth-title{font-family:Georgia,"Times New Roman",serif;font-size:1.38rem;font-weight:700;color:#2b2420;margin:0;line-height:1.2}
+.auth-subtitle{font-size:.88rem;color:#6d6259;margin:0 0 18px;line-height:1.5;text-align:left;background:#f7f1e3;border-left:3.5px solid #d4a017;padding:10px 12px;border-radius:0 8px 8px 0}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#efe5d0;padding:5px;border-radius:12px;margin-bottom:18px;border:1px solid #dfd0b4}
+.role-btn{background:transparent;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s ease;text-align:center;font-family:inherit;color:#6d6259}
+.role-btn:hover{color:#2b2420;background:rgba(255,253,248,.55)}
+.role-btn.active{background:#9b2c22;color:#fffdf8;box-shadow:0 4px 12px rgba(155,44,34,.26)}
+.role-btn .role-emoji{font-size:20px;line-height:1}
+.role-btn .role-name{font-size:.94rem;font-weight:800;color:inherit}
+.auth-form{display:flex;flex-direction:column;gap:13px}
+.input-field-group{display:flex;flex-direction:column;gap:5px;text-align:left}
+.input-field-group label{font-size:.84rem;font-weight:800;color:#4a3c33;margin:0;letter-spacing:.01em}
+.auth-input{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1.5px solid #d8c8ad;font-size:.94rem;font-weight:600;color:#2b2420;background:#fbf7ef;font-family:inherit;transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-input:focus{border-color:#9b2c22;background:#fff;box-shadow:0 0 0 3px rgba(155,44,34,.14);outline:none}
+.pass-wrapper{position:relative;display:flex;align-items:center}
+.pass-wrapper .auth-input{padding-right:102px;letter-spacing:1.5px}
+.pass-toggle{position:absolute;right:8px;background:#efe5d0;border:1px solid #d8c8ad;padding:5px 10px;border-radius:7px;font-size:.82rem;cursor:pointer;color:#9b2c22;font-weight:800;font-family:inherit}
+.pass-toggle:hover{background:#e6d6b8}
+.auth-error{background:#fdecec;border-left:4px solid #c0392b;color:#8e1f16;padding:10px 12px;border-radius:8px;font-size:.86rem;font-weight:700;display:none}
+.auth-submit-btn{background:linear-gradient(135deg,#9b2c22,#c9561e);color:#fffdf8;border:none;padding:13px 16px;border-radius:10px;font-size:.96rem;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(155,44,34,.28);margin-top:4px;font-family:inherit;width:100%;letter-spacing:.01em;transition:transform .15s,filter .15s}
+.auth-submit-btn:hover{filter:brightness(1.05)}
+.auth-submit-btn:active{transform:translateY(1px)}
+.auth-submit-btn.guru-btn{background:linear-gradient(135deg,#2b2420,#5c3a21);box-shadow:0 6px 16px rgba(43,36,32,.26)}
+.autosave-note{font-size:.82rem;color:#6d6259;text-align:center;margin-top:16px;padding-top:12px;border-top:1px dashed #ddd0b8;font-weight:600}
+
+.stu-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.stu-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.stu-actions button{border:1px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:7px;padding:6px 10px;font:700 12.5px inherit;cursor:pointer}
+.stu-actions button.del{border-color:#fecaca;background:#fee2e2;color:#991b1b}
+
+@media (max-width:640px){
+  .pk{grid-template-columns:1fr}
+  .hero-btns{grid-template-columns:1fr}
+  .hero h1{font-size:21px}
+}
+@media (max-width:520px){
+  .wrap{padding:12px 12px 34px}
+  .top{padding:12px 14px;gap:10px}
+  .top-right{width:100%;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;margin-left:0}
+  .top-meta{justify-content:flex-start}
+  .who-pill{max-width:165px}
+  .auth-body{padding:20px 18px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- POPUP LOGIN & PEMILIHAN PERAN (GAYA KHAS NUSANTARA BHINNEKAVENTURE 7) -->
+<div class="auth-overlay active" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authMainTitle">
+  <div class="auth-card">
+    <div class="auth-ribbon" aria-hidden="true"></div>
+    <div class="auth-body">
+    <div class="auth-head">
+      <div class="auth-monogram" aria-hidden="true">BV</div>
+      <div>
+        <div class="auth-top-badge">Pendidikan Pancasila Kelas VII • Bab 4</div>
+        <h2 class="auth-title" id="authMainTitle">BhinnekaVenture 7</h2>
+      </div>
+    </div>
+    <p class="auth-subtitle">Pilih peran dan lengkapi biodata untuk masuk ke ruang belajar interaktif <b>Keberagaman dalam Bingkai Bhinneka Tunggal Ika</b>.</p>
+
+    <div class="role-selector" role="tablist" aria-label="Pilih Peran Pengguna">
+      <button type="button" class="role-btn active" id="roleBtnSiswa" role="tab" aria-selected="true" data-auth-role="siswa">
+        <span class="role-emoji" aria-hidden="true">🧑‍🎓</span>
+        <span class="role-name">Siswa</span>
+      </button>
+      <button type="button" class="role-btn" id="roleBtnGuru" role="tab" aria-selected="false" data-auth-role="guru">
+        <span class="role-emoji" aria-hidden="true">👨‍🏫</span>
+        <span class="role-name">Guru</span>
+      </button>
+    </div>
+
+    <!-- FORM SISWA -->
+    <form class="auth-form" id="formSiswa" novalidate>
+      <div class="input-field-group">
+        <label for="siswaFullName">1. Nama Lengkap Siswa</label>
+        <input type="text" id="siswaFullName" class="auth-input" maxlength="40" placeholder="Ketik nama lengkapmu (min. 3 huruf)..." minlength="3" autocomplete="name" required>
+      </div>
+
+      <div class="input-field-group">
+        <label for="siswaKelas">2. Kelas</label>
+        <select id="siswaKelas" class="auth-input" required>
+          <option value="">Pilih kelas</option>
+          <option value="VII A">VII A</option>
+          <option value="VII B">VII B</option>
+          <option value="VII C">VII C</option>
+          <option value="VII D">VII D</option>
+          <option value="VII E">VII E</option>
+          <option value="VII F">VII F</option>
+        </select>
+      </div>
+
+      <div class="input-field-group">
+        <label for="siswaPin">3. PIN Siswa (4 Angka)</label>
+        <div class="pass-wrapper">
+          <input type="tel" id="siswaPin" class="auth-input" placeholder="Contoh: 1234" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+          <button type="button" class="pass-toggle" data-toggle-pin="siswaPin" aria-label="Tampilkan atau sembunyikan PIN Siswa">Sembunyi</button>
+        </div>
+      </div>
+
+      <div class="auth-error" id="siswaErrorBox" role="alert"></div>
+
+      <button type="submit" class="auth-submit-btn">🚀 Masuk Sebagai Siswa</button>
+    </form>
+
+    <!-- FORM GURU -->
+    <form class="auth-form" id="formGuru" style="display:none;" novalidate>
+      <div class="input-field-group">
+        <label for="guruFullName">1. Nama Lengkap Guru</label>
+        <input type="text" id="guruFullName" class="auth-input" maxlength="40" placeholder="Masukkan nama lengkap Bapak/Ibu Guru..." autocomplete="off" required>
+      </div>
+
+      <div class="input-field-group">
+        <label for="guruPin">2. PIN / Kode Akses Guru</label>
+        <div class="pass-wrapper">
+          <input type="password" id="guruPin" class="auth-input" placeholder="Masukkan Kode Akses Guru..." autocomplete="off" minlength="4" required>
+          <button type="button" class="pass-toggle" data-toggle-pin="guruPin" aria-label="Tampilkan atau sembunyikan PIN Guru">Lihat</button>
+        </div>
+      </div>
+
+      <div class="auth-error" id="guruErrorBox" role="alert"></div>
+
+      <button type="submit" class="auth-submit-btn guru-btn">🔐 Masuk Sebagai Guru</button>
+    </form>
+
+    <div class="autosave-note">
+      💾 <b>Autosave Aktif:</b> Akun dan progres belajarmu otomatis tersimpan di perangkat ini.
+    </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+<header class="top">
+  <div class="top-brand">
+    <div class="logo" aria-hidden="true">BV</div>
+    <div>
+      <b class="brand">BhinnekaVenture 7</b>
+      <div class="sub">Pendidikan Pancasila Kelas VII • Bab 4</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="top-meta">
+      <div class="pts" id="pts">Poin: 0</div>
+      <small id="who" class="who-pill"></small>
+    </div>
+    <button type="button" id="pf" class="pf-btn">Profil &amp; Pengaturan</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Navigasi Utama">
+  <button type="button" data-t="materi" class="on">Materi Bab 4</button>
+  <button type="button" data-t="t2">Lab Keberagaman</button>
+  <button type="button" data-t="t3">Kuis Bab 4</button>
+  <button type="button" data-t="t4">Galeri</button>
+  <button type="button" data-t="t5">Misi &amp; Jurnal</button>
+  <button type="button" data-t="t7">Kartu</button>
+  <button type="button" data-t="t8">Lencana</button>
+  <button type="button" data-t="t9" id="tg" hidden>Panel Guru</button>
+</nav>
+
+<!-- SUB-BAB A -->
+<section id="t1" class="on">
+<div class="hero">
+  <div id="hban"></div>
+  <span class="tag">Bab 4 • Sub-Bab A</span>
+  <h1>Halo, <span id="heroName">Agen Bhinneka</span>! Yuk Rawat Keberagaman Setiap Hari!</h1>
+  <p>Pelajari keberagaman dalam masyarakat Indonesia, pahami arti penting Bhinneka Tunggal Ika, dan wujudkan perilaku toleran di sekitarmu.</p>
+  <div class="hero-btns">
+    <button type="button" class="btn y" data-go="t2">Buka Lab Keberagaman →</button>
+    <button type="button" class="btn o" data-go="t3">Kerjakan Kuis Bab 4</button>
+  </div>
+</div>
+
+<div class="subbar">
+  <div class="subbar-info"><span>Sub-Bab A dari 3</span>Keberagaman dalam Masyarakat Indonesia</div>
+  <button type="button" class="subbar-btn" data-open-pf="1">Pilih Sub-Bab Lain</button>
+</div>
+
+<h2>Peta Konsep Bab 4</h2>
+<div class="pk">
+  <div class="w">Keberagaman Suku, Agama, Ras, dan Antargolongan dalam Bingkai Bhinneka Tunggal Ika</div>
+  <button type="button" class="pk-node" data-go="t1"><b>A. Keberagaman dalam Masyarakat Indonesia</b><span>Faktor penyebab, suku, agama, ras, dan antargolongan</span></button>
+  <button type="button" class="pk-node" data-go="t6"><b>B. Arti Penting Memahami Keberagaman</b><span>Negara kepulauan, arti penting, makna semboyan, sikap yang dihindari</span></button>
+  <button type="button" class="pk-node" data-go="t10"><b>C. Perilaku Toleran terhadap Keberagaman</b><span>Toleransi beragama, suku &amp; ras, serta sosial budaya</span></button>
+</div>
+
+<h2>A. Keberagaman dalam Masyarakat Indonesia</h2>
+
+<details open>
+  <summary>1. Faktor Penyebab Keberagaman Masyarakat Indonesia</summary>
+  <p>Keberagaman masyarakat Indonesia dipengaruhi oleh faktor dari dalam maupun luar masyarakat, meliputi faktor alam, diri sendiri, dan lingkungan sosial. Secara umum terdapat lima faktor penyebab utama:</p>
+  <ul>
+    <li><b>Letak strategis wilayah Indonesia:</b> Indonesia berada di posisi silang antara Samudra Hindia dan Samudra Pasifik serta antara Benua Asia dan Benua Australia. Jalur perdagangan internasional ini membawa pengaruh budaya, agama, ras, dan bahasa dari berbagai bangsa asing.</li>
+    <li><b>Kondisi negara kepulauan:</b> Indonesia terdiri atas beribu-ribu pulau yang secara fisik terpisah-pisah. Kondisi ini membuat setiap masyarakat di tiap pulau mengembangkan suku bangsa, bahasa, adat istiadat, dan budayanya masing-masing.</li>
+    <li><b>Perbedaan kondisi alam:</b> Lingkungan alam yang beragam seperti pantai, pegunungan, dataran rendah, daerah subur, rawa, dan laut membentuk perbedaan mata pencaharian, makanan pokok, pakaian, bentuk rumah, serta kebiasaan masyarakat.</li>
+    <li><b>Keadaan transportasi dan komunikasi:</b> Kemudahan sarana transportasi dan komunikasi mempercepat interaksi antarwilayah, sedangkan keterbatasan akses membuat sebagian masyarakat tetap mempertahankan tradisi aslinya.</li>
+    <li><b>Penerimaan masyarakat terhadap perubahan:</b> Ada masyarakat yang terbuka terhadap budaya dan hal baru (terutama di perkotaan), dan ada pula yang sangat teguh menjaga adat istiadat lama (terutama di wilayah pedalaman).</li>
+  </ul>
+</details>
+
+<details>
+  <summary>2. Keberagaman Suku</summary>
+  <p>Suku bangsa sering disebut juga <b>etnik</b>. Menurut <b>Koentjaraningrat</b>, suku bangsa adalah sekelompok manusia yang memiliki kesatuan budaya dan terikat oleh kesadaran serta identitas budaya tersebut.</p>
+  <p><b>Ciri-ciri mendasar yang membedakan suku bangsa satu dengan lainnya:</b></p>
+  <ul>
+    <li>Bahasa daerah</li>
+    <li>Adat istiadat</li>
+    <li>Sistem kekerabatan</li>
+    <li>Kesenian daerah</li>
+    <li>Tempat asal</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Wilayah</th><th>Contoh Suku Bangsa di Indonesia</th></tr></thead><tbody>
+    <tr><td>Sumatra</td><td>Aceh, Gayo, Batak, Minangkabau, Melayu, Lampung, Mentawai</td></tr>
+    <tr><td>Jawa</td><td>Jawa, Sunda, Betawi, Baduy, Tengger, Madura</td></tr>
+    <tr><td>Kalimantan</td><td>Dayak, Banjar, Kutai, Tidung</td></tr>
+    <tr><td>Sulawesi</td><td>Bugis, Makassar, Toraja, Minahasa, Gorontalo, Buton</td></tr>
+    <tr><td>Bali &amp; Nusa Tenggara</td><td>Bali, Sasak, Sumbawa, Bima, Flores, Sumba, Rote, Timor</td></tr>
+    <tr><td>Maluku &amp; Papua</td><td>Ambon, Ternate, Tidore, Asmat, Dani, Biak, Sentani</td></tr>
+  </tbody></table></div>
+</details>
+
+<details>
+  <summary>3. Keberagaman Agama dan Kepercayaan</summary>
+  <p>Keberagaman agama di Indonesia berkembang seiring kedatangan pedagang dari berbagai bangsa asing yang ikut menyebarkan ajaran agama. Negara menjamin kemerdekaan setiap penduduk untuk memeluk agama dan beribadah menurut agama serta kepercayaannya itu sebagaimana ditegaskan dalam <b>Pasal 29 UUD NRI Tahun 1945</b>. Selain enam agama yang diakui, negara juga menghormati penghayat kepercayaan terhadap Tuhan Yang Maha Esa.</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Agama</th><th>Kitab Suci</th><th>Tempat Ibadah</th><th>Contoh Hari Besar</th></tr></thead><tbody>
+    <tr><td>Islam</td><td>Al-Qur’an</td><td>Masjid</td><td>Idulfitri, Iduladha, Maulid Nabi</td></tr>
+    <tr><td>Kristen</td><td>Alkitab</td><td>Gereja</td><td>Natal, Jumat Agung, Paskah</td></tr>
+    <tr><td>Katolik</td><td>Alkitab</td><td>Gereja</td><td>Natal, Paskah, Kenaikan Isa Almasih</td></tr>
+    <tr><td>Hindu</td><td>Weda</td><td>Pura</td><td>Nyepi, Galungan, Kuningan, Saraswati</td></tr>
+    <tr><td>Buddha</td><td>Tripitaka</td><td>Vihara</td><td>Waisak, Asadha, Kathina</td></tr>
+    <tr><td>Khonghucu</td><td>Si Shu Wu Jing</td><td>Klenteng</td><td>Imlek, Cap Go Meh</td></tr>
+  </tbody></table></div>
+</details>
+
+<details>
+  <summary>4. Keberagaman Ras</summary>
+  <p>Istilah <b>ras</b> berasal dari bahasa Inggris <i>race</i>. Berdasarkan <b>Undang-Undang Nomor 40 Tahun 2008 tentang Penghapusan Diskriminasi Ras dan Etnis</b>, ras adalah golongan bangsa berdasarkan ciri-ciri fisik dan garis keturunan. Undang-undang ini menegaskan bahwa setiap warga negara memiliki kedudukan yang sama di hadapan hukum dan wajib bebas dari segala bentuk diskriminasi ras maupun etnis.</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kelompok Ras</th><th>Persebaran / Keterangan di Indonesia</th></tr></thead><tbody>
+    <tr><td>Ras Malayan-Mongoloid</td><td>Mendiami wilayah Sumatra, Jawa, Bali, Nusa Tenggara Barat, Kalimantan, dan Sulawesi</td></tr>
+    <tr><td>Ras Melanesoid</td><td>Mendiami wilayah Papua, Maluku, dan Nusa Tenggara Timur</td></tr>
+    <tr><td>Ras Asiatic Mongoloid</td><td>Meliputi keturunan Tionghoa, Jepang, dan Korea yang tersebar di berbagai wilayah Indonesia</td></tr>
+    <tr><td>Ras Kaukasoid</td><td>Meliputi keturunan India, Timur Tengah, Australia, Eropa, dan Amerika yang menetap di Indonesia</td></tr>
+  </tbody></table></div>
+</details>
+
+<details>
+  <summary>5. Keberagaman Antargolongan</summary>
+  <p>Selain suku, agama, dan ras, masyarakat Indonesia juga beragam menurut struktur sosial atau golongannya. Menurut <b>Syarif Moeis</b>, struktur masyarakat Indonesia ditandai oleh dua ciri:</p>
+  <ul>
+    <li><b>Secara horizontal:</b> ditandai adanya kesatuan-kesatuan sosial berdasarkan perbedaan suku bangsa, agama, adat istiadat, dan kedaerahan yang kedudukannya sejajar.</li>
+    <li><b>Secara vertikal:</b> ditandai adanya lapisan sosial (stratifikasi) atas dan bawah berdasarkan perbedaan tingkat pendidikan, jenis pekerjaan, maupun kemampuan ekonomi.</li>
+  </ul>
+  <p>Keberagaman antargolongan tidak boleh menimbulkan perpecahan atau rasa lebih tinggi dari golongan lain. Sebaliknya, perbedaan golongan harus mendorong semangat <b>gotong royong, solidaritas, dan saling membantu</b> demi memperkokoh persatuan bangsa.</p>
+</details>
+
+<div class="subnav">
+  <button type="button" class="btn p" data-go="t6">Lanjut ke Sub-Bab B →</button>
+</div>
+</section>
+
+<!-- SUB-BAB B -->
+<section id="t6">
+<div class="hero">
+  <span class="tag">Bab 4 • Sub-Bab B</span>
+  <h1>Arti Penting Memahami Keberagaman dalam Bhinneka Tunggal Ika</h1>
+  <p>Pahami posisi strategis Nusantara, nilai penting keberagaman, makna semboyan pemersatu bangsa, serta sikap yang perlu dihindari.</p>
+</div>
+
+<div class="subbar">
+  <div class="subbar-info"><span>Sub-Bab B dari 3</span>Arti Penting Memahami Keberagaman</div>
+  <button type="button" class="subbar-btn" data-open-pf="1">Pilih Sub-Bab Lain</button>
+</div>
+
+<details open>
+  <summary>1. Kondisi Wilayah Indonesia sebagai Negara Kepulauan (Nusantara)</summary>
+  <p>Indonesia adalah negara kepulauan (<b>Nusantara</b>) yang membentang dari Sabang sampai Merauke dengan ribuan pulau besar dan kecil. Lautan di antara pulau-pulau bukanlah pemisah, melainkan <b>penghubung dan pemersatu</b> seluruh wilayah Negara Kesatuan Republik Indonesia.</p>
+  <ul>
+    <li><b>Posisi silang yang strategis:</b> terletak di antara dua benua (Asia dan Australia) serta dua samudra (Hindia dan Pasifik).</li>
+    <li>Posisi ini menjadikan Indonesia titik pertemuan jalur perdagangan dan kebudayaan dunia, sehingga kekayaan suku, bahasa, dan budaya kita berkembang sangat beragam sekaligus memerlukan semangat persatuan yang kuat.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>2. Arti Penting Memahami Keberagaman</summary>
+  <p>Keberagaman masyarakat Indonesia bukan penghalang persatuan, melainkan kekayaan bangsa yang sangat berharga. Memahami keberagaman memberi manfaat nyata di berbagai tingkatan kehidupan:</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lingkup</th><th>Arti Penting Memahami Keberagaman</th></tr></thead><tbody>
+    <tr><td>Bagi Diri Sendiri</td><td>Menumbuhkan sikap terbuka, saling menghargai, empati, serta memperluas wawasan tentang budaya dan kebiasaan orang lain</td></tr>
+    <tr><td>Bagi Masyarakat</td><td>Mempererat tali persaudaraan, memajukan pergaulan antarsuku, agama, budaya, dan golongan, serta menciptakan kerukunan lingkungan</td></tr>
+    <tr><td>Bagi Bangsa &amp; Negara</td><td>Memperkaya khazanah budaya nasional, menjadi daya tarik pariwisata, serta memperkuat persatuan dan ketahanan nasional dalam mengisi kemerdekaan</td></tr>
+  </tbody></table></div>
+</details>
+
+<details>
+  <summary>3. Makna Semboyan Bhinneka Tunggal Ika</summary>
+  <p>Semboyan <b>Bhinneka Tunggal Ika</b> berasal dari bahasa Jawa Kuno yang terdapat dalam <b>Kitab Sutasoma</b> karya <b>Mpu Tantular</b> pada masa Kerajaan Majapahit. Kalimat aslinya berbunyi <i>"Bhinneka tunggal ika tan hana dharma mangrwa"</i> yang berarti berbeda-beda tetapi tetap satu jua, tidak ada kebenaran yang mendua.</p>
+  <ul>
+    <li><b>Landasan Konstitusional:</b> <b>Pasal 36A UUD NRI Tahun 1945</b> menyatakan bahwa Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.</li>
+    <li><b>Fungsi Pemersatu Bangsa:</b> menegaskan bahwa meskipun bangsa Indonesia terdiri atas beraneka ragam suku bangsa, adat istiadat, ras, dan agama, keseluruhannya tetap merupakan satu kesatuan bangsa dan negara Indonesia.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>4. Sikap yang Harus Dihindari agar Tidak Memicu Perpecahan</summary>
+  <p>Keberagaman dapat memicu konflik apabila disikapi dengan sempit. Berikut empat sikap negatif yang wajib dihindari oleh setiap pelajar dan warga negara:</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sikap Negatif</th><th>Pengertian</th><th>Cara Menghindarinya</th></tr></thead><tbody>
+    <tr><td><b>Fanatisme Sempit</b></td><td>Keyakinan atau kecintaan berlebihan terhadap kelompok sendiri sehingga menutup diri dan menyalahkan pihak lain</td><td>Bersikap terbuka, mau mendengar pendapat berbeda, dan mengutamakan dialog</td></tr>
+    <tr><td><b>Etnosentrisme</b></td><td>Menganggap suku atau budaya sendiri paling baik dan merendahkan budaya kelompok lain</td><td>Menghargai keunikan tiap budaya daerah sebagai kekayaan bersama bangsa</td></tr>
+    <tr><td><b>Prasangka</b></td><td>Menilai buruk seseorang atau suatu kelompok sebelum mengenalnya secara langsung</td><td>Mengenal teman dari sikap nyatanya, bukan dari anggapan atau rumor</td></tr>
+    <tr><td><b>Diskriminasi</b></td><td>Perlakuan tidak adil atau pengucilan terhadap orang lain karena perbedaan suku, agama, ras, atau golongan</td><td>Memperlakukan semua teman secara adil dan setara dalam belajar maupun berteman</td></tr>
+  </tbody></table></div>
+</details>
+
+<div class="subnav">
+  <button type="button" class="btn s" data-go="t1">← Kembali ke Sub-Bab A</button>
+  <button type="button" class="btn p" data-go="t10">Lanjut ke Sub-Bab C →</button>
+</div>
+</section>
+
+<!-- SUB-BAB C -->
+<section id="t10">
+<div class="hero">
+  <span class="tag">Bab 4 • Sub-Bab C</span>
+  <h1>Perilaku Toleran terhadap Keberagaman Suku, Agama, Ras, dan Antargolongan</h1>
+  <p>Wujudkan sikap saling menghormati, menahan diri, dan menjaga kerukunan dalam kehidupan beragama, bersuku, beras, dan berbudaya.</p>
+</div>
+
+<div class="subbar">
+  <div class="subbar-info"><span>Sub-Bab C dari 3</span>Perilaku Toleran terhadap Keberagaman</div>
+  <button type="button" class="subbar-btn" data-open-pf="1">Pilih Sub-Bab Lain</button>
+</div>
+
+<details open>
+  <summary>1. Perilaku Toleran dalam Kehidupan Beragama</summary>
+  <p>Sikap <b>toleran</b> berarti menahan diri, bersikap sabar, membiarkan orang lain berpendapat atau berkeyakinan berbeda, dan berhati lapang terhadap perbedaan. Landasan utamanya adalah <b>Pasal 29 ayat (1) dan ayat (2) UUD NRI Tahun 1945</b>, yang menegaskan bahwa negara berdasar atas Ketuhanan Yang Maha Esa dan menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan beribadah menurut agama serta kepercayaannya itu.</p>
+  <p><b>Wujud perilaku toleran dalam kehidupan beragama:</b></p>
+  <ul>
+    <li>Melaksanakan ajaran agama yang dianut dengan baik dan benar</li>
+    <li>Menghormati agama dan keyakinan yang dianut orang lain</li>
+    <li>Tidak memaksakan keyakinan agama sendiri kepada orang lain</li>
+    <li>Bersikap toleran dan tidak mengganggu pelaksanaan ibadah pemeluk agama lain</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lingkungan</th><th>Contoh Perilaku Toleran Beragama</th></tr></thead><tbody>
+    <tr><td>Rumah</td><td>Menjaga ketenangan saat tetangga berbeda agama sedang beribadah dan saling menyapa saat hari raya</td></tr>
+    <tr><td>Sekolah</td><td>Memberi kesempatan teman berdoa atau beribadah sesuai agamanya dan tidak mengejek keyakinan teman</td></tr>
+    <tr><td>Masyarakat</td><td>Ikut menjaga keamanan lingkungan saat perayaan hari besar keagamaan serta tidak menyebarkan ujaran kebencian</td></tr>
+  </tbody></table></div>
+</details>
+
+<details>
+  <summary>2. Perilaku Toleran terhadap Keberagaman Suku dan Ras di Indonesia</summary>
+  <p>Perbedaan suku, warna kulit, bentuk rambut, rupa wajah, maupun logat bahasa bukan ukuran baik atau buruknya seseorang. Penilaian terhadap manusia didasarkan pada <b>kebaikan sikap dan perilakunya</b>, bukan ciri fisiknya.</p>
+  <ul>
+    <li><b>Menghormati harkat dan martabat manusia:</b> memperlakukan setiap teman sebagai sesama ciptaan Tuhan yang memiliki hak dan kedudukan setara.</li>
+    <li><b>Menjunjung tinggi persaudaraan:</b> mau berteman, bekerja kelompok, dan bergotong royong tanpa memilih-milih suku atau ras.</li>
+    <li><b>Menolak perundungan dan diskriminasi:</b> tidak membuat candaan tentang logat, nama daerah, atau ciri fisik teman, serta berani menegur ejekan secara santun.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>3. Perilaku Toleran terhadap Keberagaman Sosial Budaya</summary>
+  <p>Setiap daerah di Indonesia memiliki kekayaan sosial budaya berupa bahasa daerah, rumah adat, pakaian adat, tarian, musik tradisional, dan kuliner khas. Sebagai pelajar, perilaku toleran dan semangat kebangsaan dalam mempertahankan keberagaman budaya dapat diwujudkan melalui empat langkah:</p>
+  <ol>
+    <li><b>Mengetahui keanekaragaman budaya bangsa:</b> mengenali kekayaan budaya dari berbagai provinsi di Indonesia.</li>
+    <li><b>Mempelajari dan menguasai seni budaya daerah:</b> ikut serta dalam kegiatan seni, tari, musik tradisional, atau bahasa daerah sesuai minat dan bakat.</li>
+    <li><b>Merasa bangga terhadap budaya bangsa sendiri:</b> memakai dan mempromosikan karya budaya Indonesia tanpa merendahkan budaya daerah lain.</li>
+    <li><b>Menyaring budaya asing secara selektif:</b> mengambil pengaruh positif (seperti ilmu pengetahuan dan teknologi) serta menolak budaya asing yang bertentangan dengan nilai Pancasila dan kepribadian bangsa.</li>
+  </ol>
+</details>
+
+<div class="subnav">
+  <button type="button" class="btn s" data-go="t6">← Kembali ke Sub-Bab B</button>
+  <button type="button" class="btn p" data-go="t2">Lanjut ke Lab Keberagaman →</button>
+</div>
+</section>
+
+<!-- LAB KEBERAGAMAN -->
+<section id="t2">
+<h2>Lab Keberagaman: Pilih Sikapmu</h2>
+<p style="margin-top:0;color:var(--mute)">Baca setiap kasus, lalu pilih tindakan yang menurutmu paling tepat. Kamu mendapat poin sesuai kualitas pilihanmu.</p>
+<div id="lab"></div>
+</section>
+
+<!-- KUIS BAB 4 -->
+<section id="t3"><h2>Kuis Bab 4</h2><div class="card"><span class="lv">Kuis Kahoot</span><p style="margin-top:0">Kuis tambahan dari guru. Kerjakan secara mandiri lewat Kahoot.</p><a class="btn p" style="text-align:center;text-decoration:none;box-sizing:border-box" href="https://kahoot.it/solo/9d954b1a-99fd-479d-a3d7-5a94796f32db_1795079757335" target="_blank" rel="noopener">Buka Kuis Kahoot →</a></div><div id="quiz"></div><h2>Latihan Uraian (tanpa poin)</h2><p style="margin-top:0;color:var(--mute);font-size:13.5px">Kerjakan di bukumu, lalu cek kunci jawabannya.</p>
+<details><summary>1. Apa arti Bhinneka Tunggal Ika dan dari mana asalnya?</summary><p><b>Kunci:</b> berbeda-beda tetapi tetap satu. Semboyan ini berasal dari bahasa Jawa Kuno dalam Kitab Sutasoma karya Mpu Tantular pada masa Majapahit.</p></details>
+<details><summary>2. Sebutkan enam agama di Indonesia dan satu rumah ibadah masing-masing!</summary><p><b>Kunci:</b> Islam (masjid), Kristen (gereja), Katolik (gereja), Hindu (pura), Buddha (vihara), Khonghucu (klenteng).</p></details>
+<details><summary>3. Berikan dua contoh sikap menjaga persatuan di sekolah!</summary><p><b>Kunci (contoh):</b> berteman tanpa membedakan suku, agama, ras, dan golongan; bermusyawarah saat berbeda pendapat; ikut gotong royong kebersihan kelas.</p></details>
+<details><summary>4. Bagaimana sikapmu terhadap budaya asing yang masuk lewat internet?</summary><p><b>Kunci (contoh):</b> bersikap selektif. Mengambil hal baik seperti ilmu dan teknologi, menolak yang bertentangan dengan nilai Pancasila, dan tetap melestarikan budaya daerah sendiri.</p></details>
+<details><summary>5. Mengapa perbedaan sebaiknya dipandang sebagai kekayaan?</summary><p><b>Kunci (contoh):</b> perbedaan membuat budaya makin beragam dan saling melengkapi. Jika disikapi dengan saling menghargai, perbedaan memperkuat persatuan, bukan memecah belah.</p></details></section>
+
+<!-- GALERI -->
+<section id="t4"><h2>Galeri Keberagaman</h2><p style="margin-top:0;color:var(--mute)">Ragam budaya Nusantara. Kamu juga bisa menambahkan foto keberagaman dari lingkunganmu (hanya tampil di perangkatmu selama halaman terbuka).</p><div class="grid" id="gal"></div><label class="btn p" style="text-align:center;box-sizing:border-box">📷 Tambah Foto<input type="file" accept="image/*" id="ph" hidden></label><div class="grid" id="mine" style="margin-top:12px"></div></section>
+
+<!-- MISI & JURNAL -->
+<section id="t5"><h2>Misi Mingguan</h2><div class="card" id="lvl"></div><p style="margin:0 0 8px;color:var(--mute)">Selesaikan misi minggu ini. Hadiah terkumpul otomatis saat misi dicentang.</p><div id="mis"></div><div class="card" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-family:Georgia,serif;font-size:18px">Jurnal Aksi Keberagaman</b><span class="lv" id="jc"></span></div><p style="color:var(--mute);margin:6px 0 10px">Tuliskan pengalaman nyata menghargai perbedaan di rumah, sekolah, atau masyarakat. Tiap entri (sampai 5 entri) menambah +10 XP dan +1 bintang.</p><textarea id="jt" rows="4" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);padding:10px;font:inherit;background:var(--card-2);color:var(--ink)" placeholder="Contoh: Hari ini saya mengajak teman yang berbeda suku ikut kerja kelompok ..."></textarea><button type="button" class="btn p" id="jb">Simpan Entri Jurnal</button></div><div id="jl"></div></section>
+
+<!-- KARTU ISTILAH -->
+<section id="t7"><h2>Kartu Istilah</h2><p style="margin-top:0;color:var(--mute)">Ketuk kartu untuk melihat artinya.</p><div class="grid" id="kc"></div></section>
+
+<!-- LENCANA -->
+<section id="t8"><h2>Lencana Saya</h2><div id="bd"></div></section>
+
+<!-- PANEL GURU -->
+<section id="t9"><h2>Panel Guru</h2><div id="gp"></div></section>
+
+<!-- DRAWER PROFIL & PENGATURAN -->
+<div id="drw" class="drw-backdrop" hidden><div id="dp" class="drw-panel"></div></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%;z-index:4000"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+
+// =====================================================================
+// KONFIGURASI & UTILITAS AUTH (TIDAK DIUBAH)
+// =====================================================================
+var PEPPER="cemplon";
+var TEACHER_NAME="Diah";
+var TEACHER_PIN_XOR_BYTES=[90, 89, 88, 95, 94, 93]; // XOR 107
+function getObfuscatedTeacherPin(){return TEACHER_PIN_XOR_BYTES.map(function(b){return String.fromCharCode(b^107)}).join("")}
+var MASTER_TEACHER_LOCK={
+  officialName:TEACHER_NAME,
+  pepper:PEPPER,
+  nameHash:"ffd22ff6c85b55ef7f0b1303bf9695e53c3b9bb77d0fd323fb9209776ce2c2e7",
+  pinPepperedHash:"215adcb2135a0ad3f1d9224a971c874199fe1f1050f71e5ac96d1d0c1a56b61b",
+  pinPlainHash:"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+  pinHash:"server-verified-teacher"
+};
+var KELAS=["VII A","VII B","VII C","VII D","VII E","VII F"];
+var STORAGE_ACCOUNTS_KEY="bv7_accounts_v2";
+var STORAGE_SESSION_KEY="bv7_active_session_v2";
+var STORAGE_SOUND_KEY="bv7_sound_v2";
+var MATERI_IDS=["t1","t6","t10"];
+
+function escapeHTML(str){
+  if(str===null||str===undefined)return "";
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+function slugifyKey(text){
+  return String(text||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+}
+function sha256Fallback(ascii){
+  function rightRotate(v,a){return(v>>>a)|(v<<(32-a))}
+  var mathPow=Math.pow,maxWord=mathPow(2,32),lp="length",i,j,result="",words=[],asciiBitLength=ascii[lp]*8;
+  var hash=sha256Fallback.h=sha256Fallback.h||[],k=sha256Fallback.k=sha256Fallback.k||[],pc=k[lp],isC={};
+  for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(mathPow(c,.5)*maxWord)|0;k[pc++]=(mathPow(c,1/3)*maxWord)|0}}
+  ascii+="\x80";while(ascii[lp]%64-56)ascii+="\x00";
+  for(i=0;i<ascii[lp];i++){j=ascii.charCodeAt(i);if(j>>8)return"";words[i>>2]|=j<<((3-i)%4)*8}
+  words[words[lp]]=((asciiBitLength/maxWord)|0);words[words[lp]]=(asciiBitLength);
+  for(j=0;j<words[lp];){
+    var w=words.slice(j,j+=16),oldHash=hash;hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rightRotate(e,6)^rightRotate(e,11)^rightRotate(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rightRotate(w15,7)^rightRotate(w15,18)^(w15>>>3))+w[i-7]+(rightRotate(w2,17)^rightRotate(w2,19)^(w2>>>10)))|0);
+      var t2=(rightRotate(a,2)^rightRotate(a,13)^rightRotate(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;
+    }
+    for(i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;
+  }
+  for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:"")+b.toString(16)}
+  return result;
+}
+async function computeSHA256(text){
+  var normalized=String(text||"");
+  try{
+    if(window.crypto&&window.crypto.subtle){
+      var buf=new TextEncoder().encode(normalized);
+      var hb=await window.crypto.subtle.digest("SHA-256",buf);
+      return Array.from(new Uint8Array(hb)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+    }
+  }catch(e){}
+  return sha256Fallback(unescape(encodeURIComponent(normalized)));
+}
+
+function getAccountsDB(){try{var r=localStorage.getItem(STORAGE_ACCOUNTS_KEY);return r?JSON.parse(r):{}}catch(e){return {}}}
+function saveAccountsDB(db){try{localStorage.setItem(STORAGE_ACCOUNTS_KEY,JSON.stringify(db))}catch(e){}}
+function getActiveSessionKey(){
+  try{var sk=sessionStorage.getItem(STORAGE_SESSION_KEY);if(sk)return sk}catch(e){}
+  try{return localStorage.getItem(STORAGE_SESSION_KEY)}catch(e){return null}
+}
+function setActiveSessionKey(k){
+  try{sessionStorage.setItem(STORAGE_SESSION_KEY,k)}catch(e){}
+  try{localStorage.setItem(STORAGE_SESSION_KEY,k)}catch(e){}
+}
+function clearActiveSessionKey(){
+  var cur=null;
+  try{cur=sessionStorage.getItem(STORAGE_SESSION_KEY);sessionStorage.removeItem(STORAGE_SESSION_KEY)}catch(e){}
+  try{var lk=localStorage.getItem(STORAGE_SESSION_KEY);if(!cur||lk===cur)localStorage.removeItem(STORAGE_SESSION_KEY)}catch(e){}
+}
+function buildAccountKey(role,kelas,nama){
+  if(role==="guru_utama")return "guru_utama_"+slugifyKey(MASTER_TEACHER_LOCK.officialName);
+  return "siswa_"+slugifyKey(kelas)+"_"+slugifyKey(nama);
+}
+function isMasterTeacher(acc){
+  return Boolean(acc&&acc.user&&acc.user.role==="guru_utama"&&acc.pinHash===MASTER_TEACHER_LOCK.pinHash);
+}
+function createBlankAccount(role,nama,kelas,pinHash){
+  var cleanNama=role==="guru_utama"?MASTER_TEACHER_LOCK.officialName:String(nama||"Pelajar").trim();
+  var cleanKelas=role==="guru_utama"?"Guru Pengampu":String(kelas||KELAS[0]).trim();
+  return {
+    id:buildAccountKey(role,cleanKelas,cleanNama),
+    pinHash:pinHash||"",
+    user:{role:role,nama:cleanNama,kelas:cleanKelas},
+    lab:{},
+    qzScore:0,
+    mis:[],
+    jur:[],
+    cards:[],
+    lastLoginAt:"",
+    loginCount:0
+  };
+}
+
+// =====================================================================
+// STATE AKTIF APLIKASI & NAVIGASI
+// =====================================================================
+var S=createBlankAccount("siswa","","","");
+var lab={},qz={i:0,s:0,sel:null},op={},ed=-1,curTab="t1",activeSubBab="t1";
+var soundEnabled=true;
+try{if(localStorage.getItem(STORAGE_SOUND_KEY)==="false")soundEnabled=false}catch(e){}
+
+function save(){
+  if(!S||!S.id)return;
+  S.lab=lab;
+  S.qzScore=qz.s;
+  var db=getAccountsDB();
+  db[S.id]=S;
+  saveAccountsDB(db);
+  setActiveSessionKey(S.id);
+}
+function saveSoundPref(){try{localStorage.setItem(STORAGE_SOUND_KEY,soundEnabled?"true":"false")}catch(e){}}
+function pts(){var t=0;for(var k in lab)t+=lab[k];return t+qz.s+S.mis.length*5}
+function badge(p){return p>=90?["🏆","Pahlawan Persatuan"]:p>=45?["🥈","Agen Bhinneka"]:["🥉","Agen Pemula"]}
+function upd(){$("#pts").textContent="Poin: "+pts()}
+
+function show(t){
+  if(t==="materi")t=activeSubBab;
+  if(t==="t9"&&!isMasterTeacher(S))t="t1";
+  var isMateri=MATERI_IDS.indexOf(t)>-1;
+  if(isMateri)activeSubBab=t;
+  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===t)});
+  document.querySelectorAll("#tabs button").forEach(function(b){
+    b.classList.toggle("on",isMateri?(b.dataset.t==="materi"):(b.dataset.t===t));
+  });
+  window.scrollTo(0,0);
+  if(t==="t8")renderBadges();
+  if(t==="t9"&&isMasterTeacher(S))renderGuru();
+  curTab=t;
+}
+$("#tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-t]");
+  if(b)show(b.dataset.t);
+});
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){show(b.dataset.go)});
+});
+document.querySelectorAll("[data-open-pf]").forEach(function(b){
+  b.addEventListener("click",function(){openPf()});
+});
+
+// =====================================================================
+// LOGIKA LOGIN & PEMILIHAN PERAN (SISWA + PIN 4 ANGKA & GURU UTAMA)
+// =====================================================================
+function selectAuthRole(role){
+  sfx(true);
+  var isGuru=role==="guru";
+  $("#roleBtnSiswa").classList.toggle("active",!isGuru);
+  $("#roleBtnSiswa").setAttribute("aria-selected",String(!isGuru));
+  $("#roleBtnGuru").classList.toggle("active",isGuru);
+  $("#roleBtnGuru").setAttribute("aria-selected",String(isGuru));
+  $("#formSiswa").style.display=isGuru?"none":"flex";
+  $("#formGuru").style.display=isGuru?"flex":"none";
+  $("#siswaErrorBox").style.display="none";
+  $("#guruErrorBox").style.display="none";
+}
+document.querySelectorAll("[data-auth-role]").forEach(function(btn){
+  btn.addEventListener("click",function(){selectAuthRole(btn.dataset.authRole)});
+});
+document.querySelectorAll("[data-toggle-pin]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var id=btn.dataset.togglePin,inp=$("#"+id);
+    if(!inp)return;
+    if(inp.type==="password"){inp.type=id==="siswaPin"?"tel":"text";btn.textContent="Sembunyi"}
+    else{inp.type="password";btn.textContent="Lihat"}
+  });
+});
+$("#siswaPin").addEventListener("input",function(){
+  this.value=this.value.replace(/\D/g,"").slice(0,4);
+});
+
+$("#formSiswa").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var nama=$("#siswaFullName").value.replace(/\s+/g," ").trim();
+  var kelas=$("#siswaKelas").value.trim();
+  var pin=$("#siswaPin").value.replace(/\D/g,"").slice(0,4);
+  $("#siswaPin").value=pin;
+  var err=$("#siswaErrorBox");
+
+  if(nama.length<3){
+    err.style.display="block";
+    err.textContent="❌ Harap isi Nama Lengkap Siswa (minimal 3 huruf)!";
+    sfx(false);return;
+  }
+  if(!kelas){
+    err.style.display="block";
+    err.textContent="❌ Silakan pilih kelasmu terlebih dahulu!";
+    sfx(false);return;
+  }
+  if(!/^\d{4}$/.test(pin)){
+    err.style.display="block";
+    err.textContent="❌ Masukkan PIN Siswa berupa 4 angka (contoh: 1234)!";
+    sfx(false);return;
+  }
+
+  var pinHashPeppered=await computeSHA256(pin+"|"+PEPPER);
+  var pinHashPlain=await computeSHA256(pin);
+  var key=buildAccountKey("siswa",kelas,nama);
+  var db=getAccountsDB();
+  var nowStr=new Date().toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"});
+
+  if(db[key]){
+    var savedHash=db[key].pinHash||"";
+    if(savedHash&&savedHash!==pinHashPeppered&&savedHash!==pinHashPlain){
+      err.style.display="block";
+      err.textContent="❌ PIN 4 angka salah! Silakan coba lagi atau minta Guru mereset PIN menjadi 0000.";
+      sfx(false);return;
+    }
+    S=Object.assign(createBlankAccount("siswa",nama,kelas,pinHashPeppered),db[key]);
+    S.pinHash=pinHashPeppered;
+    S.user={role:"siswa",nama:S.user&&S.user.nama?S.user.nama:nama,kelas:kelas};
+  }else{
+    S=createBlankAccount("siswa",nama,kelas,pinHashPeppered);
+  }
+
+  S.lastLoginAt=nowStr;
+  S.loginCount=(Number(S.loginCount)||0)+1;
+  err.style.display="none";
+  hydrateAccountState(false);
+});
+
+$("#formGuru").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var nama=$("#guruFullName").value.trim();
+  var pin=String($("#guruPin").value||"").trim();
+  var err=$("#guruErrorBox");
+
+  if(!nama||!pin){
+    err.style.display="block";
+    err.textContent="❌ Akses Ditolak! Nama atau Kode Akses Guru tidak valid.";
+    sfx(false);return;
+  }
+
+  var nameHash=await computeSHA256(slugifyKey(nama)+"|"+PEPPER);
+  var pinPepHash=await computeSHA256(pin+"|"+PEPPER);
+  var pinPlainHash=await computeSHA256(pin);
+
+  var okName=(nameHash===MASTER_TEACHER_LOCK.nameHash);
+  var okPin=(pinPepHash===MASTER_TEACHER_LOCK.pinPepperedHash||pinPlainHash===MASTER_TEACHER_LOCK.pinPlainHash||pin===getObfuscatedTeacherPin());
+
+  if(!okName||!okPin){
+    err.style.display="block";
+    err.textContent="❌ Akses Ditolak! Nama atau Kode Akses Guru tidak valid.";
+    sfx(false);return;
+  }
+
+  var key=buildAccountKey("guru_utama","Guru Pengampu",TEACHER_NAME);
+  var db=getAccountsDB();
+  var nowStr=new Date().toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"});
+
+  if(db[key]){
+    S=Object.assign(createBlankAccount("guru_utama",TEACHER_NAME,"Guru Pengampu",MASTER_TEACHER_LOCK.pinHash),db[key]);
+    S.pinHash=MASTER_TEACHER_LOCK.pinHash;
+    S.user={role:"guru_utama",nama:TEACHER_NAME,kelas:"Guru Pengampu"};
+  }else{
+    S=createBlankAccount("guru_utama",TEACHER_NAME,"Guru Pengampu",MASTER_TEACHER_LOCK.pinHash);
+  }
+  S.lastLoginAt=nowStr;
+  S.loginCount=(Number(S.loginCount)||0)+1;
+  err.style.display="none";
+  hydrateAccountState(false);
+});
+
+function hydrateAccountState(isAutoBoot){
+  lab=Object.assign({},S.lab||{});
+  qz={i:0,s:Number(S.qzScore)||0,sel:null};
+  op={};
+  (S.cards||[]).forEach(function(idx){op[idx]=true});
+  ed=-1;
+  activeSubBab="t1";
+  if(!Array.isArray(S.mis))S.mis=[];
+  if(!Array.isArray(S.jur))S.jur=[];
+  if(!Array.isArray(S.cards))S.cards=[];
+  save();
+
+  $("#authOverlay").classList.remove("active");
+  $("#app").hidden=false;
+  setWho();
+  $("#tg").hidden=!isMasterTeacher(S);
+  renderLab();renderQ();renderMis();renderJ();renderK();upd();
+  if(isMasterTeacher(S))renderGuru();
+  show("t1");
+  sfx(true);
+
+  if(isAutoBoot){
+    toast("Sesi Autosave Aktif — Selamat datang kembali, "+S.user.nama+"!");
+  }else{
+    toast(isMasterTeacher(S)?"Mode Guru Utama Aktif! Selamat datang, "+S.user.nama+"!":"Login Berhasil! Selamat datang, "+S.user.nama+"!");
+  }
+}
+
+function logoutAccount(){
+  clearActiveSessionKey();
+  $("#app").hidden=true;
+  $("#siswaPin").value="";
+  $("#guruPin").value="";
+  selectAuthRole("siswa");
+  $("#authOverlay").classList.add("active");
+}
+
+function checkAutoLoginOnBoot(){
+  try{
+    var activeKey=getActiveSessionKey();
+    var db=getAccountsDB();
+    if(activeKey&&db[activeKey]){
+      var cand=db[activeKey];
+      if(cand.user&&cand.user.role==="guru_utama"&&!isMasterTeacher(cand)){
+        clearActiveSessionKey();
+      }else if(cand.user&&cand.user.nama){
+        S=cand;
+        hydrateAccountState(true);
+        return;
+      }
+    }
+  }catch(e){}
+  $("#app").hidden=true;
+  $("#authOverlay").classList.add("active");
+}
+
+// =====================================================================
+// LAB KEBERAGAMAN, KUIS, GALERI, MISI, JURNAL, KARTU, LENCANA
+// =====================================================================
+var cases=[
+{t:"Kasus 1 • Bekal yang Berbeda",lv:"Dasar",s:"Made membawa nasi jinggo, sedangkan Rizky membawa lontong sayur. Teman-teman menertawakan bekal Rizky, “Makananmu aneh!” Rizky malu dan makan sendirian. Apa yang kamu lakukan?",o:[["Ikut tertawa supaya diterima teman-teman",0,"Ikut mengejek membuat Rizky makin tersisih. Ini sikap yang tidak menghargai perbedaan."],["Mengajak Rizky makan bersama dan bertukar bekal",10,"Tepat! Perbedaan kuliner adalah kekayaan, bukan bahan ejekan."],["Diam saja karena bukan urusanku",4,"Diam memang tidak menyakiti, tetapi kamu melewatkan kesempatan membantu. Coba berani menyapa Rizky."]]},
+{t:"Kasus 2 • Pentas Seni Kelas",lv:"Menengah",s:"Kelompok Budi harus menampilkan seni daerah. Sebagian ingin tari Bali, sebagian ingin tari Saman, dan masing-masing merasa pilihannya paling bagus. Kelompok hampir pecah. Apa solusimu?",o:[["Memilih lewat voting dan yang kalah harus menurut",4,"Voting boleh, tetapi yang kalah bisa merasa tidak dihargai. Musyawarah mencari jalan tengah lebih baik."],["Bermusyawarah dan menggabungkan kedua tarian dalam satu penampilan",10,"Tepat! Menggabungkan budaya membuat semua merasa dihargai dan penampilan jadi lebih kaya."],["Memaksakan tarian daerahku karena paling bagus",0,"Merasa budaya sendiri paling baik (etnosentrisme) merusak persatuan."]]},
+{t:"Kasus 3 • Siswa Pindahan",lv:"Menantang",s:"Yohanes pindah dari luar pulau. Logat dan keyakinannya berbeda dari mayoritas teman. Beberapa teman enggan mengajaknya berkelompok dan bercanda tentang logatnya di grup kelas. Apa tindakanmu?",o:[["Mengajak Yohanes berkelompok dan menegur candaan itu dengan santun",10,"Tepat! Kamu merangkul teman baru sekaligus menjaga kelas bebas dari perundungan."],["Mengabaikan karena takut dijauhi teman lain",2,"Takut itu wajar, tetapi sikap diam membiarkan pengucilan berlanjut. Cari teman lain yang mau ikut membela."],["Ikut bercanda soal logatnya supaya seru",0,"Candaan yang merendahkan menyakiti Yohanes dan termasuk diskriminasi."]]},
+{t:"Kasus 4 • Hari Raya Tetangga",lv:"Dasar",s:"Tetanggamu merayakan hari raya yang berbeda dengan agamamu dan mengundang keluargamu makan bersama. Apa sikapmu?",o:[["Datang dengan sopan, mengucapkan selamat, dan menghormati tata caranya",10,"Tepat! Menghormati hari raya agama lain adalah wujud toleransi."],["Menolak karena takut dianggap ikut agama mereka",3,"Menghadiri undangan sosial tidak berarti mengubah keyakinan. Kamu tetap bisa menjaga keyakinanmu sambil bersikap ramah."],["Mengejek cara mereka merayakan",0,"Mengejek ibadah atau tradisi orang lain adalah sikap tidak toleran."]]},
+{t:"Kasus 5 • Kerja Bakti",lv:"Menengah",s:"Warga dari berbagai suku dan agama akan kerja bakti membersihkan saluran air. Seorang teman berkata, “Aku malas, biar yang lain saja.” Apa yang kamu lakukan?",o:[["Ikut bekerja dan mengajak teman bergabung agar kerja bakti lebih ringan",10,"Tepat! Gotong royong mempererat persatuan lintas perbedaan."],["Ikut malas karena kerja bakti bukan kewajibanku",0,"Gotong royong adalah wujud persatuan; bila semua menghindar, kepentingan bersama terbengkalai."],["Ikut hadir tetapi hanya menonton",4,"Kehadiran itu baik, tetapi kontribusi nyata lebih berarti bagi kebersamaan."]]}];
+
+function renderLab(){
+  $("#lab").innerHTML=cases.map(function(c,i){
+    var answered=lab[i]!==undefined;
+    return '<div class="card"><span class="lv">'+c.lv+'</span><b style="display:block">'+c.t+'</b><p style="margin:6px 0 0">'+c.s+'</p>'+c.o.map(function(o,j){
+      var cls="opt";
+      if(answered&&o[1]===10)cls+=" ok";
+      return '<button type="button" class="'+cls+'" data-c="'+i+'" data-o="'+j+'">'+o[0]+'</button>';
+    }).join("")+'<div class="fb" id="fb'+i+'"'+(answered?'':' hidden')+'>'+(answered?'Tersimpan: +'+lab[i]+' poin.':'')+'</div></div>';
+  }).join("");
+}
+$("#lab").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b)return;
+  var i=+b.dataset.c,j=+b.dataset.o,c=cases[i];
+  if(lab[i]!==undefined)return;
+  lab[i]=c.o[j][1];sfx(c.o[j][1]>=10);
+  var btns=document.querySelectorAll('[data-c="'+i+'"]');
+  btns.forEach(function(x,k){x.classList.add(c.o[k][1]===10?"ok":(k===j?"bad":""))});
+  var f=$("#fb"+i);f.hidden=false;f.textContent="+"+c.o[j][1]+" poin. "+c.o[j][2];
+  save();upd();
+});
+
+var qs=[
+{q:"Arti semboyan Bhinneka Tunggal Ika adalah ...",o:["Satu untuk semua","Berbeda-beda tetapi tetap satu","Bersatu kita teguh","Banyak suku satu bahasa"],a:1,e:"Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu."},
+{q:"Letak geografis berupa kepulauan menyebabkan keberagaman karena ...",o:["Semua daerah memiliki budaya yang sama","Kelompok masyarakat hidup terpisah dan mengembangkan budaya sendiri","Tidak ada perpindahan penduduk","Semua pulau memakai bahasa yang sama"],a:1,e:"Wilayah yang terpisah membuat tiap kelompok mengembangkan adat dan budayanya sendiri."},
+{q:"Contoh keberagaman budaya adalah ...",o:["Tari Bali dan tari Saman","Satu agama di satu desa","Satu suku di satu kota","Satu bahasa di satu sekolah"],a:0,e:"Tari Bali dan tari Saman adalah dua bentuk budaya dari daerah berbeda."},
+{q:"Sikap tepat saat teman membawa makanan daerah yang berbeda adalah ...",o:["Mengejek","Menjauhi","Menghargai dan mencicipi bersama","Melaporkannya"],a:2,e:"Menghargai perbedaan kuliner menunjukkan sikap toleransi."},
+{q:"Semboyan Bhinneka Tunggal Ika tertulis pada lambang negara ...",o:["Bendera Merah Putih","Garuda Pancasila","Uang kertas saja","Peta Indonesia"],a:1,e:"Semboyan tertulis pada pita yang dicengkeram Garuda Pancasila."}];
+
+function renderQ(){
+  var q=$("#quiz");
+  if(qz.i>=qs.length){
+    var p=pts(),b=badge(p);
+    q.innerHTML='<div class="card res"><div class="big">'+b[0]+'</div><h2 style="margin:6px 0">'+b[1]+'</h2><p>Skor kuis: <b>'+qz.s+'/'+(qs.length*10)+'</b><br>Total poin: <b>'+p+'</b> dari 125</p><button type="button" class="btn p" id="again">Ulangi Kuis</button></div>';
+    $("#again").addEventListener("click",function(){qz={i:0,s:0,sel:null};save();upd();renderQ()});
+    return;
+  }
+  var c=qs[qz.i];
+  q.innerHTML='<div class="bar"><i style="width:'+(qz.i/qs.length*100)+'%"></i></div><div class="card"><span class="lv">Soal '+(qz.i+1)+' dari '+qs.length+'</span><b style="display:block;margin:4px 0">'+c.q+'</b>'+c.o.map(function(o,k){return '<button type="button" class="opt" data-k="'+k+'">'+o+'</button>'}).join("")+'<div class="fb" id="qfb" hidden></div></div><button type="button" class="btn p" id="nxt" hidden>Lanjut →</button>';
+}
+$("#quiz").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");
+  if(b&&qz.sel===null){
+    var k=+b.dataset.k,c=qs[qz.i];qz.sel=k;
+    document.querySelectorAll("#quiz .opt").forEach(function(x,m){if(m===c.a)x.classList.add("ok");else if(m===k)x.classList.add("bad")});
+    sfx(k===c.a);if(k===c.a)qz.s+=10;
+    var f=$("#qfb");f.hidden=false;f.textContent=(k===c.a?"Benar! +10 poin. ":"Belum tepat. ")+c.e;
+    $("#nxt").hidden=false;save();upd();return;
+  }
+  if(e.target.id==="nxt"){qz.i++;qz.sel=null;renderQ()}
+});
+
+var gal=[["🏠","Rumah Adat","Rumah gadang (Minangkabau), joglo (Jawa), bale (Bali)"],["👘","Pakaian Adat","Kebaya, ulos (Batak), payas agung (Bali)"],["💃","Tarian Daerah","Saman, Kecak, Jaipong, Pendet"],["🎶","Musik Tradisional","Angklung, gamelan, sasando"],["🍲","Kuliner Khas","Lawar, rendang, pempek, papeda"],["🛕","Rumah Ibadah","Pura, masjid, gereja, vihara, klenteng"]];
+var GB=["#ffe9c7","#e8f5e9","#fde7ef","#e3f2fd","#fff3e0","#ede7f6"],GI=['<rect x="20" y="30" width="40" height="18" fill="#8d4b2f"/><path d="M14 30 26 10 32 20 40 8 48 20 54 10 66 30z" fill="#c0392b"/><rect x="36" y="36" width="8" height="12" fill="#f4b400"/>','<path d="M30 8h20l6 20-6 22H30l-6-22z" fill="#1565c0"/><circle cx="40" cy="22" r="3" fill="#f4b400"/><circle cx="34" cy="34" r="3" fill="#f4b400"/><circle cx="46" cy="34" r="3" fill="#f4b400"/><circle cx="40" cy="44" r="3" fill="#f4b400"/>','<circle cx="40" cy="12" r="6" fill="#c68642"/><path d="M32 48l8-32 8 32z" fill="#e91e63"/><path d="M33 24Q18 14 12 24M47 24Q62 14 68 24" stroke="#fdd835" stroke-width="3" fill="none" stroke-linecap="round"/>','<rect x="18" y="10" width="44" height="4" fill="#6d4c41"/><rect x="18" y="44" width="44" height="4" fill="#6d4c41"/><rect x="24" y="14" width="5" height="30" fill="#f9a825"/><rect x="33" y="17" width="5" height="27" fill="#fbc02d"/><rect x="42" y="20" width="5" height="24" fill="#f9a825"/><rect x="51" y="23" width="5" height="21" fill="#fbc02d"/>','<path d="M16 28h48a24 24 0 01-48 0z" fill="#e53935"/><path d="M20 28q20-10 40 0z" fill="#8bc34a"/><circle cx="32" cy="22" r="4" fill="#fdd835"/><circle cx="46" cy="21" r="4" fill="#fb8c00"/><path d="M30 12q-4-4 0-8M42 12q-4-4 0-8" stroke="#9e9e9e" stroke-width="2" fill="none"/>','<rect x="6" y="30" width="16" height="18" fill="#26a69a"/><path d="M8 30a6 6 0 0112 0z" fill="#00796b"/><rect x="30" y="30" width="16" height="18" fill="#5c6bc0"/><path d="M28 30 38 18 48 30z" fill="#3949ab"/><rect x="37" y="10" width="2" height="8" fill="#3949ab"/><path d="M54 48V36h4v-6h4v-6h6v6h4v6h4v12z" fill="#757575"/>'];
+$("#gal").innerHTML=gal.map(function(g,i){return '<div class="gc"><svg viewBox="0 0 80 56" role="img" aria-label="'+g[1]+'" style="width:100%;height:auto;border-radius:8px;margin-bottom:8px;background:'+GB[i]+'">'+GI[i]+'</svg><b>'+g[1]+'</b><small>'+g[2]+'</small></div>'}).join("");
+$("#ph").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var d=document.createElement("div");d.className="gc";var im=document.createElement("img");im.src=r.result;im.alt="Foto keberagaman";d.appendChild(im);$("#mine").appendChild(d)};r.readAsDataURL(f);e.target.value=""});
+
+var ms=["Sapa dan ajak ngobrol satu teman yang jarang kamu ajak bicara","Tanyakan atau cicipi satu makanan khas daerah temanmu","Pelajari 3 kata dalam bahasa daerah lain","Ikut satu kegiatan gotong royong di rumah atau sekolah","Menolak ikut candaan yang merendahkan perbedaan"];
+function xp(){return S.mis.length*50+Math.min(S.jur.length,5)*10}
+function star(){return S.mis.length*5+Math.min(S.jur.length,5)}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.opacity=0},2800)}
+function renderMis(){var x=xp(),L=Math.floor(x/100)+1;$("#lvl").innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-family:Georgia,serif;font-size:21px">Level '+L+'</b><span><b>'+star()+'</b> bintang</span></div><div class="bar"><i style="width:'+(x%100)+'%"></i></div><small style="color:var(--mute)">'+x+' XP • '+(100-x%100)+' XP lagi menuju Level '+(L+1)+'</small>';$("#mis").innerHTML=ms.map(function(m,i){var d=S.mis.indexOf(i)>-1;return '<label class="card chk'+(d?' done':'')+'"><input type="checkbox" data-m="'+i+'"'+(d?' checked':'')+'><span><b>Misi '+(i+1)+'</b><br>'+m+'<br><span class="lv" style="margin:8px 0 0">'+(d?'Terkumpul: +50 XP • +5 bintang':'Hadiah: +50 XP • +5 bintang')+'</span></span></label>'}).join("")}
+$("#mis").addEventListener("change",function(e){var i=+e.target.dataset.m,k=S.mis.indexOf(i);if(k>-1)S.mis.splice(k,1);else{S.mis.push(i);sfx(true);toast("Hadiah terkumpul: +50 XP dan +5 bintang")}save();renderMis();upd()});
+
+function renderJ(){var l=$("#jl");l.innerHTML="";$("#jc").textContent=S.jur.length+" entri tersimpan";S.jur.map(function(j,i){return i}).reverse().forEach(function(i){var j=S.jur[i],d=document.createElement("div");d.className="card";var h=document.createElement("div");h.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap";var s=document.createElement("b");s.textContent=j.d;var g=document.createElement("span");var e=document.createElement("button");e.type="button";e.className="lv";e.style.cssText="border:0;cursor:pointer;margin:0 6px 0 0";e.textContent="Edit";e.onclick=function(){ed=i;$("#jt").value=j.t;$("#jb").textContent="Simpan Perubahan";$("#jt").focus()};var x=document.createElement("button");x.type="button";x.className="lv";x.style.cssText="border:0;cursor:pointer;margin:0;color:var(--bad)";x.textContent="Hapus";x.onclick=function(){S.jur.splice(i,1);if(ed===i){ed=-1;$("#jt").value="";$("#jb").textContent="Simpan Entri Jurnal"}else if(ed>i)ed--;save();renderJ()};g.appendChild(e);g.appendChild(x);h.appendChild(s);h.appendChild(g);var p=document.createElement("p");p.style.margin="8px 0 0";p.textContent=j.t;d.appendChild(h);d.appendChild(p);l.appendChild(d)});renderMis()}
+$("#jb").addEventListener("click",function(){var t=$("#jt").value.trim();if(!t)return;if(ed>-1){S.jur[ed].t=t;ed=-1;toast("Perubahan jurnal disimpan")}else{S.jur.push({d:new Date().toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),t:t});toast("Jurnal tersimpan")}$("#jt").value="";$("#jb").textContent="Simpan Entri Jurnal";save();renderJ()});
+
+var kt=[["Keberagaman","Perbedaan suku, agama, ras, budaya, dan bahasa dalam masyarakat."],["Toleransi","Sikap menghargai dan menghormati perbedaan."],["Bhinneka Tunggal Ika","Berbeda-beda tetapi tetap satu."],["Etnosentrisme","Menganggap budaya sendiri paling baik dan menilai rendah budaya lain."],["Stereotip","Anggapan umum yang belum tentu benar tentang suatu kelompok."],["Diskriminasi","Perlakuan tidak adil karena perbedaan suku, agama, ras, atau golongan."],["Gotong Royong","Bekerja bersama-sama demi kepentingan bersama."],["Musyawarah","Berunding bersama untuk mencapai kesepakatan."],["Adat","Kebiasaan, nilai, dan aturan yang diwariskan dan mengatur perilaku dalam suatu kelompok."],["Budaya","Cara hidup yang berkembang dalam sekelompok orang dan diwariskan antargenerasi."],["Globalisasi","Proses pertukaran pandangan, pemikiran, budaya, dan produk antarbangsa di seluruh dunia."],["Akulturasi","Pertemuan dua budaya yang saling memengaruhi tanpa menghilangkan ciri asli masing-masing."],["Asimilasi","Peleburan dua budaya atau lebih sehingga terbentuk budaya baru yang menyatu."],["Prasangka","Penilaian terhadap seseorang atau kelompok sebelum mengenalnya dengan baik."],["Tepa Salira","Sikap tenggang rasa, yaitu ikut merasakan dan menghargai perasaan orang lain."],["Persatuan","Bersatunya berbagai perbedaan menjadi satu kesatuan demi tujuan bersama."]];
+function renderK(){$("#kc").innerHTML=kt.map(function(k,i){return '<button type="button" class="gc fc'+(op[i]?' on':'')+'" data-k="'+i+'">'+(op[i]?'<small>'+k[1]+'</small>':'<b>'+k[0]+'</b>')+'</button>'}).join("")}
+$("#kc").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var i=+b.dataset.k;op[i]=!op[i];if(op[i]&&S.cards.indexOf(i)<0){S.cards.push(i);save()}renderK()});
+
+function renderBadges(){var p=pts(),n=Object.keys(lab).length,perf=n===cases.length&&Object.keys(lab).every(function(k){return lab[k]===10});var B=[["🔍","Detektif Kasus","Selesaikan semua kasus di Lab",n===cases.length],["🤝","Sahabat Persatuan","Pilih sikap terbaik di semua kasus",perf],["🎯","Jagoan Kuis","Skor kuis minimal 40",qz.s>=40],["📅","Misi Tuntas","Selesaikan 5 misi mingguan",S.mis.length===5],["📓","Penulis Jurnal","Tulis 3 jurnal aksi nyata",S.jur.length>=3],["🃏","Kolektor Kartu","Buka 8 kartu istilah",S.cards.length>=8],["🏆","Pahlawan Persatuan","Kumpulkan 90 poin",p>=90]];$("#bd").innerHTML=B.map(function(b){return '<div class="card chk'+(b[3]?'':' lock')+'"><span style="font-size:34px">'+b[0]+'</span><span><b>'+b[1]+'</b><br><small>'+b[2]+' • '+(b[3]?'Terbuka':'Terkunci')+'</small></span></div>'}).join("")}
+
+// =====================================================================
+// PANEL GURU UTAMA (TIDAK DIUBAH)
+// =====================================================================
+function renderGuru(){
+  if(!isMasterTeacher(S))return;
+  var db=getAccountsDB();
+  var students=Object.values(db).filter(function(a){return a&&a.user&&a.user.role==="siswa"});
+  var listHTML=students.length===0
+    ?'<div class="card"><p style="margin:0;color:var(--mute)">Belum ada akun siswa yang login di perangkat ini.</p></div>'
+    :students.map(function(st){
+      var sLab=0;if(st.lab)for(var k in st.lab)sLab+=st.lab[k];
+      var sPts=sLab+(Number(st.qzScore)||0)+((st.mis||[]).length*5);
+      var sXp=(st.mis||[]).length*50+Math.min((st.jur||[]).length,5)*10;
+      return '<div class="card"><div class="stu-row"><div><b>'+escapeHTML(st.user.nama)+'</b> <span class="lv" style="margin:0 0 0 6px">'+escapeHTML(st.user.kelas)+'</span><div style="font-size:13px;color:var(--mute);margin-top:4px">Poin: <b>'+sPts+'</b> • XP: <b>'+sXp+'</b> • Jurnal: <b>'+(st.jur||[]).length+'</b> • Login: '+(st.loginCount||1)+'x ('+escapeHTML(st.lastLoginAt||'-')+')</div></div></div><div class="stu-actions"><button type="button" data-gact="resetpin" data-gid="'+escapeHTML(st.id)+'">🔑 Reset PIN (0000)</button><button type="button" class="del" data-gact="delstu" data-gid="'+escapeHTML(st.id)+'">🗑️ Hapus Akun</button></div></div>';
+    }).join("");
+
+  $("#gp").innerHTML='<div class="card"><span class="lv">Mode Guru Utama</span><b style="display:block">'+escapeHTML(S.user.nama)+' • '+escapeHTML(S.user.kelas)+'</b><p style="margin:6px 0 0;font-size:13.5px;color:var(--mute)">Kelola akun siswa di perangkat ini, reset PIN siswa yang lupa menjadi 0000, atau hapus akun.</p></div><div class="sh">Daftar Akun Siswa ('+students.length+')</div>'+listHTML+'<button type="button" class="btn p" id="rst" style="margin-top:14px">Hapus Semua Data Akun di Perangkat Ini</button>';
+}
+$("#gp").addEventListener("click",async function(e){
+  if(!isMasterTeacher(S))return;
+  var actBtn=e.target.closest("[data-gact]");
+  if(actBtn){
+    var act=actBtn.dataset.gact,gid=actBtn.dataset.gid,db=getAccountsDB();
+    if(!db[gid])return;
+    if(act==="resetpin"){
+      db[gid].pinHash=await computeSHA256("0000|"+PEPPER);
+      saveAccountsDB(db);
+      sfx(true);
+      toast("PIN untuk "+db[gid].user.nama+" di-reset menjadi 0000.");
+      renderGuru();
+    }else if(act==="delstu"){
+      var nm=db[gid].user.nama;
+      delete db[gid];
+      saveAccountsDB(db);
+      sfx(true);
+      toast("Akun "+nm+" telah dihapus.");
+      renderGuru();
+    }
+    return;
+  }
+  if(e.target.id==="rst"){
+    try{localStorage.removeItem(STORAGE_ACCOUNTS_KEY);localStorage.removeItem(STORAGE_SESSION_KEY);sessionStorage.removeItem(STORAGE_SESSION_KEY)}catch(err){}
+    logoutAccount();
+    toast("Semua data akun di perangkat ini telah dihapus.");
+  }
+});
+
+// =====================================================================
+// PROFIL, DRAWER SUB-BAB BAB 4, & SUARA EFEK
+// =====================================================================
+function sfx(ok){if(!soundEnabled)return;try{var A=window.AudioContext||window.webkitAudioContext;sfx.c=sfx.c||new A();var c=sfx.c,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=ok?660:220;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.25);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25)}catch(e){}}
+function closePf(){$("#drw").hidden=true}
+function setWho(){
+  var isG=isMasterTeacher(S);
+  $("#who").textContent=(isG?"Guru Utama: ":"Siswa: ")+S.user.nama+" • "+S.user.kelas;
+  var hn=$("#heroName");
+  if(hn)hn.textContent=S.user.nama.split(" ")[0]||"Agen Bhinneka";
+}
+function openPf(){
+  var u=S.user,x=xp(),L=Math.floor(x/100)+1,isG=isMasterTeacher(S);
+  var subBabs=[
+    ["A. Keberagaman dalam Masyarakat Indonesia","5 topik","t1"],
+    ["B. Arti Penting Memahami Keberagaman dalam Bhinneka Tunggal Ika","4 topik","t6"],
+    ["C. Perilaku Toleran terhadap Keberagaman Suku, Agama, Ras, dan Antargolongan","3 topik","t10"]
+  ];
+  $("#dp").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">Profil &amp; Pengaturan</h2><button type="button" class="lv" id="pc" style="border:0;cursor:pointer;margin:0;font-size:18px;padding:4px 11px" aria-label="Tutup">×</button></div><div class="card" style="display:flex;gap:12px;align-items:center"><div id="av" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--acc),var(--acc-2));color:#fffdf8;display:grid;place-items:center;font:700 22px Georgia,serif;flex:none"></div><div style="min-width:0"><b id="pn" style="font-size:16px"></b><span class="lv" id="pr" style="margin:0 0 0 6px"></span><div id="pk" style="color:var(--mute);font-size:13px"></div><div style="font-size:13px;font-weight:700;margin-top:2px">'+x+' XP • '+star()+' bintang • Level '+L+'</div></div></div><div class="sh">Daftar Sub-Bab Materi (Bab 4)</div>'+subBabs.map(function(it){
+    var isOn=(curTab===it[2]);
+    return '<button type="button" class="drw-sub-btn'+(isOn?' on':'')+'" data-go2="'+it[2]+'"><span>'+it[0]+'</span><span class="lv">'+(isOn?'Aktif':it[1])+'</span></button>';
+  }).join("")+'<div class="sh">Pengaturan Akun &amp; Suara</div>'+(isG?'':'<button type="button" class="opt" data-act="edit"><b>Edit Biodata &amp; Nama Panggilan</b></button><div class="card" id="ef" hidden style="margin-top:8px"><label style="font-weight:700;font-size:13.5px">Nama lengkap</label><input id="en" maxlength="40" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:9px;padding:10px;font:inherit;background:var(--card-2);color:var(--ink);margin:4px 0 10px"><label style="font-weight:700;font-size:13.5px">Kelas</label><select id="ek" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:9px;padding:10px;font:inherit;background:var(--card-2);color:var(--ink);margin:4px 0 0"><option value="">Pilih kelas</option><option value="VII A">VII A</option><option value="VII B">VII B</option><option value="VII C">VII C</option><option value="VII D">VII D</option><option value="VII E">VII E</option><option value="VII F">VII F</option></select><button type="button" class="btn p" data-act="save">Simpan Biodata</button></div>')+'<button type="button" class="opt" data-act="snd"><b>Suara Efek: '+(soundEnabled?"Aktif":"Mati")+'</b></button><button type="button" class="opt" data-act="badge"><b>Lihat Kartu Pelajar &amp; 7 Lencana</b></button><button type="button" class="opt" data-act="out" style="border-color:var(--bad);color:var(--bad);text-align:center;margin-top:16px"><b>Ganti Akun / Keluar</b></button>';
+  $("#av").textContent=(u.nama||"?").charAt(0).toUpperCase();$("#pn").textContent=u.nama;$("#pk").textContent=u.kelas;$("#pr").textContent=isG?"Guru Utama":"Pelajar";$("#drw").hidden=false;
+}
+$("#pf").addEventListener("click",openPf);
+$("#drw").addEventListener("click",function(e){
+  var t=e.target;
+  if(t.id==="drw"||t.closest("#pc")){closePf();return}
+  var g=t.closest("[data-go2]");if(g){closePf();show(g.dataset.go2);return}
+  var a=t.closest("[data-act]");if(!a)return;
+  var k=a.dataset.act;
+  if(k==="edit"){var f=$("#ef");if(f){f.hidden=!f.hidden;$("#en").value=S.user.nama;$("#ek").value=S.user.kelas}}
+  else if(k==="save"){
+    var n=$("#en").value.replace(/\s+/g," ").trim(),c=$("#ek").value.trim();
+    if(n.length<3||!c){toast("Nama minimal 3 huruf dan kelas wajib dipilih.");return}
+    var oldKey=S.id,newKey=buildAccountKey("siswa",c,n),db=getAccountsDB();
+    if(oldKey!==newKey){delete db[oldKey];S.id=newKey}
+    S.user.nama=n;S.user.kelas=c;
+    db[S.id]=S;saveAccountsDB(db);setActiveSessionKey(S.id);
+    setWho();openPf();toast("Biodata tersimpan");
+  }else if(k==="snd"){soundEnabled=!soundEnabled;saveSoundPref();openPf();sfx(true)}
+  else if(k==="badge"){closePf();show("t8")}
+  else if(k==="out"){closePf();logoutAccount()}
+});
+
+var BAN='<svg viewBox="0 0 360 150" role="img" aria-label="Anak-anak dari berbagai latar belakang bergandengan tangan di depan rumah ibadah dan rumah adat" style="width:100%;max-height:175px;height:auto;display:block;border-radius:12px;margin-bottom:14px"><rect width="360" height="150" fill="#fff3d6"/><circle cx="326" cy="26" r="15" fill="#f4b400"/><rect y="118" width="360" height="32" fill="#7cb342"/><rect x="14" y="78" width="40" height="40" fill="#26a69a"/><path d="M18 78a16 16 0 0132 0z" fill="#00796b"/><rect x="56" y="60" width="7" height="58" fill="#26a69a"/><path d="M56 60l3.5-10 3.5 10z" fill="#00796b"/><rect x="78" y="94" width="52" height="24" fill="#8d4b2f"/><path d="M74 94 86 68 92 82 104 64 116 82 122 68 134 94z" fill="#c0392b"/><polygon points="158,118 158,92 164,92 164,82 170,82 170,72 178,72 178,118" fill="#8e8e8e"/><polygon points="212,118 212,92 206,92 206,82 200,82 200,72 192,72 192,118" fill="#8e8e8e"/><rect x="232" y="86" width="34" height="32" fill="#5c6bc0"/><path d="M228 86 249 64 270 86z" fill="#3949ab"/><rect x="247" y="48" width="4" height="16" fill="#3949ab"/><rect x="242" y="53" width="14" height="4" fill="#3949ab"/><rect x="286" y="98" width="46" height="20" fill="#e53935"/><path d="M280 98 309 82 338 98z" fill="#b71c1c"/><path d="M288 84 309 70 330 84z" fill="#b71c1c"/><rect x="49" y="108" width="22" height="40" rx="8" fill="#e53935"/><rect x="109" y="108" width="22" height="40" rx="8" fill="#1e88e5"/><rect x="169" y="108" width="22" height="40" rx="8" fill="#fdd835"/><rect x="229" y="108" width="22" height="40" rx="8" fill="#43a047"/><rect x="289" y="108" width="22" height="40" rx="8" fill="#8e24aa"/><path d="M71 122H109" stroke="#f1c27d" stroke-width="5" stroke-linecap="round"/><path d="M131 122H169" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M191 122H229" stroke="#c68642" stroke-width="5" stroke-linecap="round"/><path d="M251 122H289" stroke="#ffdbac" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="96" r="10" fill="#f1c27d"/><path d="M50 96a10 10 0 0120 0z" fill="#2b1b12"/><circle cx="120" cy="96" r="13" fill="#ec407a"/><circle cx="120" cy="98" r="8" fill="#8d5524"/><circle cx="180" cy="96" r="10" fill="#c68642"/><path d="M170 96a10 10 0 0120 0z" fill="#2b1b12"/><circle cx="240" cy="96" r="10" fill="#ffdbac"/><path d="M230 96a10 10 0 0120 0z" fill="#6d4c41"/><circle cx="300" cy="96" r="10" fill="#6b3e1e"/><path d="M290 96a10 10 0 0120 0z" fill="#1b1b1b"/></svg>';
+$("#hban").innerHTML=BAN;
+checkAutoLoginOnBoot();
+</script>
+</body>
+</html>
